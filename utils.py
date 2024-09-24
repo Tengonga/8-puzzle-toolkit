@@ -75,9 +75,24 @@ def goalTest(state):
     return False
 
 
+def validateState(inputState):
+    """
+    Validates given state
+    :param inputState: String representation of state to be validated
+    :return: boolean
+    """
+    seen = []
+    if inputState is None or len(inputState) != 9 or not inputState.isnumeric():
+        return False
+    for dig in inputState:
+        if dig in seen or dig == '9':
+            return False
+        seen.append(dig)
+    return True
+
+
 # function to check if the start state solvable or not
 def isSolvable(digit):
-    
     count = 0
     for i in range(0, 9):
         for j in range(i, 9):
@@ -88,9 +103,6 @@ def isSolvable(digit):
 
     return count % 2 == 0
 
-
-
-# breadth first search algorithm
 
 # function checking if state is valid or out of bounds
 def checkValid(i, j):
@@ -132,6 +144,15 @@ def getEuclideanDistance(state):
         h += math.sqrt(pow((goal_pos_row - state_pos_row), 2) + 
                        pow((goal_pos_col - state_pos_col), 2))
     return h
+
+def getMisplacedTiles(state):
+    """Cuenta cuántas fichas (1-8) no están en su posición objetivo."""
+    goal = end_state  # estado objetivo definido en el toolkit
+    misplaced = 0
+    for i in range(9):
+        if state[i] != '0' and state[i] != goal[i]:
+            misplaced += 1
+    return misplaced
 
 
 
@@ -481,5 +502,42 @@ def IDA_B(inputState,function_h):
     max_node_stored = max_node
     time_graphf = float(time.time() - start_time_id)
 
-    return 1    
+    return 1
+
+#Nuevas funciones
+def getDiagonals(state):
+    """
+    Heurística 'Diagonales': cuenta cuántas de las 2 diagonales NO coinciden
+    completamente con el estado objetivo.
+    Valor: 0, 1 o 2.
+    """
+    goal = end_state
+    # Diagonal principal: índices 0, 4, 8
+    diag1_correct = (state[0] == goal[0] and
+                     state[4] == goal[4] and
+                     state[8] == goal[8])
+    # Diagonal secundaria: índices 2, 4, 6
+    diag2_correct = (state[2] == goal[2] and
+                     state[4] == goal[4] and
+                     state[6] == goal[6])
+
+    incorrect_diagonals = 0
+    if not diag1_correct:
+        incorrect_diagonals += 1
+    if not diag2_correct:
+        incorrect_diagonals += 1
+    return incorrect_diagonals
+
+
+def getMisplacedTilesDiagonals(state):
+    """
+    Heurística 'DescolocadasDiagonales':
+    = número de fichas descolocadas (1-8) + número de diagonales incorrectas.
+    """
+    misplaced = 0
+    goal = end_state
+    for i in range(9):
+        if state[i] != '0' and state[i] != goal[i]:
+            misplaced += 1
+    return misplaced + getDiagonals(state)
 

@@ -1,5 +1,4 @@
 import random
-import app
 import utils
 
 DEFAULT_INI_STATE = "125340687"
@@ -8,7 +7,7 @@ DEFAULT_MAX_DEPTH = 30
 ##### MODIFICAR [4] #####
 ALGORITHMS        = ('BFS', 'DFS_Graph', 'DFS_Backtracking', 'PI_Backtracking', 
                      'Greedy_Manhattan', 'A_Manhattan',
-                     'A_Euclidean', 'IDA_Manhattan') 
+                     'A_Euclidean', 'IDA_Manhattan','Greedy_Misplaced', 'A_Misplaced','A_Diagonals', 'A_MisplacedDiagonals')
 ##### ------------- #####
 
 def random_state():
@@ -43,7 +42,7 @@ def batch_run(states,
     
     for state in states:
     
-        if not(app.InterfaceApp.validateState(state)):
+        if not(utils.validateState(state)):
             sys.stderr.write(f"\n[WW] State '{state}' is not valid. Please check format. Skipping...\n\n") 
             continue
     
@@ -103,6 +102,20 @@ def batch_run(states,
                           utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
                           utils.graphf_depth, utils.time_graphf, utils.node_counter, \
                           utils.max_counter, utils.max_rev_counter
+
+            elif str(algorithm) == 'A_Diagonals':
+                utils.graphSearch(state, utils.function_1, utils.getDiagonals)
+                path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
+                          utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                          utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                          utils.max_counter, utils.max_rev_counter
+
+            elif str(algorithm) == 'A_MisplacedDiagonals':
+                utils.graphSearch(state, utils.function_1, utils.getMisplacedTilesDiagonals)
+                path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
+                          utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                          utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                          utils.max_counter, utils.max_rev_counter
     
             elif str(algorithm) == 'IDA_Manhattan':
                 utils.IDA_B(state, utils.getManhattanDistance)
@@ -110,8 +123,21 @@ def batch_run(states,
                           utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
                           utils.graphf_depth, utils.time_graphf, utils.node_counter, \
                           utils.max_node_stored
-    
-    
+
+            elif str(algorithm) == 'Greedy_Misplaced':
+                utils.graphSearch(state, utils.function_0, utils.getMisplacedTiles)
+                path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
+                    utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                        utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                        utils.max_counter, utils.max_rev_counter
+
+            elif str(algorithm) == 'A_Misplaced':
+                utils.graphSearch(state, utils.function_1, utils.getMisplacedTiles)
+                path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
+                    utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                        utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                        utils.max_counter, utils.max_rev_counter
+
             depth = int(depth) 
     
             if print_info in {"all", "raw"}:
@@ -175,3 +201,4 @@ if __name__ == "__main__":
                   print_info=args.print_info)
         
 
+# Para ejecutar: python3 batch.py -s 781406235 -a A_Misplaced A_Diagonals A_MisplacedDiago

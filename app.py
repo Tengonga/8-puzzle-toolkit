@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin /python3
 import tkinter as tk
 import tkinter.ttk as ttk
 from tkinter import messagebox, simpledialog
@@ -88,13 +88,13 @@ class InterfaceApp:
 
         ##### MODIFICAR [1] #####
 
-        algorithms = ('BFS', 'DFS_Graph', 'DFS_Backtracking', 'PI_Backtracking', 
-                      'Greedy_Manhattan', 'A_Manhattan', 'A_Euclidean', 'IDA_Manhattan')
+        algorithms = ('BFS', 'DFS_Graph', 'DFS_Backtracking', 'PI_Backtracking',
+                      'Greedy_Manhattan', 'A_Manhattan', 'A_Euclidean', 'IDA_Manhattan','Greedy_Misplaced', 'A_Misplaced')
 
         ##### ------------- #####
 
         self.algorithmbox.configure(cursor="hand2", state="readonly", values=algorithms)
-      
+
         self.algorithmbox.place(anchor="center", height=30, width=150, x=700, y=230)
         self.algorithmbox.bind("<<ComboboxSelected>>", self.selectAlgorithm)
 
@@ -237,7 +237,7 @@ class InterfaceApp:
         global initialState, statepointer
         inputState = simpledialog.askstring('Initial State Entry', 'Please enter your initial state')
         if inputState is not None:
-            if self.validateState(inputState):
+            if utils.validateState(inputState):
                 initialState = inputState
                 self.reset()
                 app.displayStateOnGrid(initialState)
@@ -345,11 +345,11 @@ class InterfaceApp:
                          '\n' + 'Max. nodes stored: \n' + str(max_stored) + \
                          '\n' + 'Solution cost: \n' + str(sol_cost) + \
                          '\n' + 'Search depth: \n' + str(int(depth)) + \
-                         '\n' + 'Running Time: \n{0:.2f} s\n'.format(runtime) 
-                             
-                         
-                         
-                          
+                         '\n' + 'Running Time: \n{0:.2f} s\n'.format(runtime)
+
+
+
+
         else:
             analytics = ''
         app.analysisbox.configure(text=analytics)
@@ -359,7 +359,7 @@ class InterfaceApp:
         Display input state to the grid
         :param state: String representation of the required state
         """
-        if not self.validateState(state):
+        if not utils.validateState(state):
             state = '000000000'
         self.cell0.configure(text=self.adjustDigit(state[0]))
         self.cell1.configure(text=self.adjustDigit(state[1]))
@@ -393,7 +393,7 @@ class InterfaceApp:
         """
         Solves the puzzle with 'initialState' and the chosen 'algorithm'. Assumes the current state is ready to solve.
         """
-       
+
         global path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep
 
         ##### MODIFICAR [3] #####
@@ -401,59 +401,72 @@ class InterfaceApp:
         if str(algorithm) == 'BFS':
             utils.graphSearch(initialState, utils.function_1, utils.function_0)
             path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
-                      utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
-                      utils.graphf_depth, utils.time_graphf, utils.node_counter, \
-                      utils.max_counter, utils.max_rev_counter
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_counter, utils.max_rev_counter
 
         elif str(algorithm) == 'DFS_Graph':
             utils.graphSearch(initialState, utils.function_N, utils.function_0, cutDepth)
             path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
-                      utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
-                      utils.graphf_depth, utils.time_graphf, utils.node_counter, \
-                      utils.max_counter, utils.max_rev_counter
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_counter, utils.max_rev_counter
 
         elif str(algorithm) == 'DFS_Backtracking':
             utils.DFS_B(initialState,cutDepth)
             path, sol_cost, expanded, depth, runtime, generated, max_stored = \
-                      utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
-                      utils.graphf_depth, utils.time_graphf, utils.node_counter, \
-                      utils.max_node_stored
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_node_stored
 
         elif str(algorithm) == 'PI_Backtracking':
             utils.ID_B(initialState)
             path, sol_cost, expanded, depth, runtime, generated, max_stored = \
-                      utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
-                      utils.graphf_depth, utils.time_graphf, utils.node_counter, \
-                      utils.max_node_stored
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_node_stored
 
         elif str(algorithm) == 'Greedy_Manhattan':
             utils.graphSearch(initialState, utils.function_0, utils.getManhattanDistance)
             path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
-                      utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
-                      utils.graphf_depth, utils.time_graphf, utils.node_counter, \
-                      utils.max_counter, utils.max_rev_counter
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_counter, utils.max_rev_counter
 
         elif str(algorithm) == 'A_Manhattan':
             utils.graphSearch(initialState, utils.function_1, utils.getManhattanDistance)
             path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
-                      utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
-                      utils.graphf_depth, utils.time_graphf, utils.node_counter, \
-                      utils.max_counter, utils.max_rev_counter
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_counter, utils.max_rev_counter
 
         elif str(algorithm) == 'A_Euclidean':
             utils.graphSearch(initialState, utils.function_1, utils.getEuclideanDistance)
             path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
-                      utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
-                      utils.graphf_depth, utils.time_graphf, utils.node_counter, \
-                      utils.max_counter, utils.max_rev_counter
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_counter, utils.max_rev_counter
 
         elif str(algorithm) == 'IDA_Manhattan':
             utils.IDA_B(initialState, utils.getManhattanDistance)
             path, sol_cost, expanded, depth, runtime, generated, max_stored = \
-                      utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
-                      utils.graphf_depth, utils.time_graphf, utils.node_counter, \
-                      utils.max_node_stored
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_node_stored
 
+        elif str(algorithm) == 'Greedy_Misplaced':
+            utils.graphSearch(initialState, utils.function_0, utils.getMisplacedTiles)
+            path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_counter, utils.max_rev_counter
+
+        elif str(algorithm) == 'A_Misplaced':
+            utils.graphSearch(initialState, utils.function_1, utils.getMisplacedTiles)
+            path, sol_cost, expanded, depth, runtime, generated, max_stored, memory_rep = \
+                utils.graphf_path, utils.graphf_cost, utils.graphf_counter, \
+                    utils.graphf_depth, utils.time_graphf, utils.node_counter, \
+                    utils.max_counter, utils.max_rev_counter
         ##### ------------- #####
 
     def resetGrid(self):
@@ -509,22 +522,6 @@ class InterfaceApp:
         else:
             app.fastforwardbutton.configure(state='enabled')
             app.nextbutton.configure(state='enabled')
-
-    @staticmethod
-    def validateState(inputState):
-        """
-        Validates given state
-        :param inputState: String representation of state to be validated
-        :return: boolean
-        """
-        seen = []
-        if inputState is None or len(inputState) != 9 or not inputState.isnumeric():
-            return False
-        for dig in inputState:
-            if dig in seen or dig == '9':
-                return False
-            seen.append(dig)
-        return True
 
     @staticmethod
     def adjustDigit(dig):
